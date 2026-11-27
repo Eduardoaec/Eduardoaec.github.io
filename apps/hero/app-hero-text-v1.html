@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+  <title>Hero Block Generator v1</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Shared hero styles: used by preview and export -->
+  <style id="hero-styles" type="text/tailwindcss">
+    .hero {
+      @apply flex flex-col justify-center
+             px-6 py-16 md:px-12 md:py-24
+             w-full;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-content {
+      @apply w-full max-w-6xl mx-auto;
+    }
+
+    .hero h1 {
+      @apply max-w-4xl text-4xl md:text-6xl
+             font-bold leading-tight tracking-tight;
+    }
+
+    .hero h2 {
+      @apply max-w-3xl mt-6 text-lg md:text-2xl
+             font-normal leading-relaxed;
+    }
+
+    .hero-light {
+      @apply bg-slate-50;
+    }
+
+    .hero-light h1 {
+      @apply text-slate-900;
+    }
+
+    .hero-light h2 {
+      @apply text-slate-700;
+    }
+
+    .hero-dark {
+      @apply bg-slate-900;
+    }
+
+    .hero-dark h1 {
+      @apply text-slate-50;
+    }
+
+    .hero-dark h2 {
+      @apply text-slate-300;
+    }
+
+    .hero-centre {
+      @apply text-center;
+    }
+
+    .hero-centre h1,
+    .hero-centre h2 {
+      @apply mx-auto;
+    }
+
+    .hero-min-height {
+      @apply min-h-[480px] md:min-h-[85vh];
+    }
+
+    /* The hidden H2 must occupy no space. */
+    .hero h2[hidden] {
+      display: none !important;
+    }
+  </style>
+
+  <!-- Editor-only styles: never included in export -->
+  <style id="editor-styles" type="text/tailwindcss">
+    .app-body {
+      @apply min-h-screen bg-white text-slate-900
+             pb-32 font-sans;
+    }
+
+    .app-container {
+      @apply w-full max-w-7xl mx-auto
+             px-4 md:px-8 py-6;
+    }
+
+    .app-title {
+      @apply text-2xl md:text-3xl font-bold
+             mb-2;
+    }
+
+    .app-description {
+      @apply text-sm text-slate-600 mb-5;
+    }
+
+    .control-panel {
+      @apply flex flex-wrap items-center gap-x-6 gap-y-4
+             rounded-xl border border-slate-200
+             bg-slate-100 p-4 mb-5;
+    }
+
+    .control-label {
+      @apply inline-flex items-center gap-2
+             cursor-pointer text-sm font-medium
+             text-slate-800;
+    }
+
+    .control-checkbox {
+      @apply w-5 h-5 cursor-pointer accent-slate-900;
+    }
+
+    .control-checkbox:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 3px;
+    }
+
+    .preview-container {
+      @apply overflow-hidden rounded-xl
+             border border-slate-200;
+    }
+
+    .edit-instruction {
+      @apply mt-4 text-sm text-slate-600;
+    }
+
+    /* Visible focus for editable headings. */
+    .hero [contenteditable="true"]:focus {
+      outline: 3px solid #2563eb;
+      outline-offset: 5px;
+      border-radius: 3px;
+    }
+
+    .copy-button {
+      @apply fixed bottom-6 right-6 z-50
+             rounded-lg bg-blue-700 px-6 py-3
+             text-white font-semibold shadow-lg
+             cursor-pointer hover:bg-blue-800
+             focus-visible:outline-4
+             focus-visible:outline-offset-4
+             focus-visible:outline-blue-500;
+    }
+
+    .status-message {
+      @apply mt-3 text-sm font-medium text-slate-700;
+    }
+
+    .fallback-container {
+      @apply mt-6 rounded-xl border border-slate-300
+             bg-slate-50 p-4;
+    }
+
+    .fallback-label {
+      @apply block mb-2 text-sm font-semibold;
+    }
+
+    .fallback-textarea {
+      @apply block w-full min-h-64 rounded-lg
+             border border-slate-300 bg-white p-3
+             font-mono text-sm text-slate-900
+             focus-visible:outline-2
+             focus-visible:outline-blue-500;
+    }
+
+    .fallback-help {
+      @apply mt-2 text-sm text-slate-600;
+    }
+
+    .fallback-container[hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body class="app-body">
+
+  <main class="app-container">
+
+    <h1 class="app-title">Hero Block Generator</h1>
+
+    <p class="app-description">
+      Customize your hero using the four checkboxes below.
+    </p>
+
+    <!-- Four native checkbox controls -->
+    <section class="control-panel" aria-label="Hero settings">
+
+      <label class="control-label">
+        <input
+          id="dark-checkbox"
+          class="control-checkbox"
+          type="checkbox"
+        >
+        Dark appearance
+      </label>
+
+      <label class="control-label">
+        <input
+          id="centre-checkbox"
+          class="control-checkbox"
+          type="checkbox"
+        >
+        Centre text
+      </label>
+
+      <label class="control-label">
+        <input
+          id="height-checkbox"
+          class="control-checkbox"
+          type="checkbox"
+          checked
+        >
+        Minimum height
+      </label>
+
+      <label class="control-label">
+        <input
+          id="subheading-checkbox"
+          class="control-checkbox"
+          type="checkbox"
+          checked
+        >
+        Show subheading
+      </label>
+
+    </section>
+
+    <!-- Working hero preview -->
+    <section class="preview-container" aria-label="Hero preview">
+
+      <header
+        id="hero"
+        class="hero hero-light hero-min-height"
+      >
+        <div class="hero-content">
+
+          <h1
+            id="hero-heading"
+            contenteditable="true"
+            role="textbox"
+            aria-label="Edit main hero heading"
+            aria-multiline="false"
+            spellcheck="true"
+          >Lorem ipsum dolor sit amet</h1>
+
+          <h2
+            id="hero-subheading"
+            contenteditable="true"
+            role="textbox"
+            aria-label="Edit hero subheading"
+            aria-multiline="false"
+            spellcheck="true"
+          >Consectetur adipiscing elit. Integer vitae libero ac risus egestas placerat.</h2>
+
+        </div>
+      </header>
+
+    </section>
+
+    <p class="edit-instruction">
+      Click a heading to edit the text.
+    </p>
+
+    <p
+      id="copy-status"
+      class="status-message"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></p>
+
+    <!-- Manual copying fallback -->
+    <section
+      id="fallback-container"
+      class="fallback-container"
+      hidden
+    >
+      <label
+        class="fallback-label"
+        for="fallback-html"
+      >
+        Generated HTML for manual copying
+      </label>
+
+      <textarea
+        id="fallback-html"
+        class="fallback-textarea"
+        readonly
+        spellcheck="false"
+      ></textarea>
+
+      <p class="fallback-help">
+        Select the HTML above, copy it, and paste it
+        into a new HTML file in VS Code.
+      </p>
+    </section>
+
+  </main>
+
+  <button
+    id="copy-button"
+    class="copy-button"
+    type="button"
+  >
+    Copy HTML
+  </button>
+
+  <script>
+    "use strict";
+
+    // 1. Find the controls and existing hero elements.
+    const darkCheckbox = document.getElementById("dark-checkbox");
+    const centreCheckbox = document.getElementById("centre-checkbox");
+    const heightCheckbox = document.getElementById("height-checkbox");
+    const subheadingCheckbox = document.getElementById("subheading-checkbox");
+
+    const hero = document.getElementById("hero");
+    const heroHeading = document.getElementById("hero-heading");
+    const heroSubheading = document.getElementById("hero-subheading");
+
+    const copyButton = document.getElementById("copy-button");
+    const copyStatus = document.getElementById("copy-status");
+    const fallbackContainer = document.getElementById("fallback-container");
+    const fallbackTextarea = document.getElementById("fallback-html");
+
+    const heroStyles = document.getElementById("hero-styles");
+
+    // 2. Store the four current settings.
+    const settings = {
+      dark: false,
+      centre: false,
+      minimumHeight: true,
+      showSubheading: true
+    };
+
+    // Read the actual checked property of every checkbox.
+    function readSettings() {
+      settings.dark = darkCheckbox.checked;
+      settings.centre = centreCheckbox.checked;
+      settings.minimumHeight = heightCheckbox.checked;
+      settings.showSubheading = subheadingCheckbox.checked;
+    }
+
+    // Build the class names used by both preview and export.
+    function getHeroClassNames() {
+      const classNames = ["hero"];
+
+      if (settings.dark) {
+        classNames.push("hero-dark");
+      } else {
+        classNames.push("hero-light");
+      }
+
+      if (settings.centre) {
+        classNames.push("hero-centre");
+      }
+
+      if (settings.minimumHeight) {
+        classNames.push("hero-min-height");
+      }
+
+      return classNames;
+    }
+
+    // 3. Update classes without replacing editable headings.
+    function updateHero() {
+      readSettings();
+
+      hero.className = getHeroClassNames().join(" ");
+
+      // Hiding the element preserves its text.
+      // The hidden property removes it from layout and focus.
+      if (!settings.showSubheading &&
+          document.activeElement === heroSubheading) {
+        heroSubheading.blur();
+      }
+
+      heroSubheading.hidden = !settings.showSubheading;
+
+      updateFallbackHtml();
+    }
+
+    // 4. Keep heading editing as plain text.
+    function insertPlainText(text) {
+      const selection = window.getSelection();
+
+      if (!selection || selection.rangeCount === 0) {
+        return;
+      }
+
+      const range = selection.getRangeAt(0);
+
+      range.deleteContents();
+
+      const textNode = document.createTextNode(text);
+      range.insertNode(textNode);
+
+      // Place the cursor after the inserted text.
+      range.setStartAfter(textNode);
+      range.collapse(true);
+
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+
+    function handlePlainTextPaste(event) {
+      event.preventDefault();
+
+      const clipboardText =
+        event.clipboardData.getData("text/plain");
+
+      // Single-line headings: replace line breaks with spaces.
+      const plainText = clipboardText.replace(/\s*\r?\n\s*/g, " ");
+
+      insertPlainText(plainText);
+
+      updateFallbackHtml();
+    }
+
+    function handleHeadingKeydown(event) {
+      // Prevent new lines in semantic headings.
+      if (event.key === "Enter") {
+        event.preventDefault();
+      }
+    }
+
+    // Keep editing inside the original H1 and H2.
+    function keepHeadingPlainText(heading) {
+      const plainText = heading.textContent;
+
+      // Only normalize if the browser inserted HTML elements.
+      if (heading.children.length > 0) {
+        heading.textContent = plainText;
+      }
+    }
+
+    function handleHeadingInput(event) {
+      keepHeadingPlainText(event.currentTarget);
+      updateFallbackHtml();
+    }
+
+    // 5. Escape user text before placing it in HTML source.
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Get the shared hero CSS without editor-only CSS.
+    function getExportStyles() {
+      return heroStyles.textContent.trim();
+    }
+
+    // 6. Build a complete standalone HTML document.
+    function generateHtml() {
+      readSettings();
+
+      const classNames = getHeroClassNames().join(" ");
+
+      const headingText = escapeHtml(heroHeading.textContent);
+      const subheadingText = escapeHtml(heroSubheading.textContent);
+
+      let subheadingHtml = "";
+
+      if (settings.showSubheading) {
+        subheadingHtml =
+          "      <h2>" + subheadingText + "</h2>\n";
+      }
+
+      // Split the closing script tag so it cannot close
+      // this generator's own script prematurely.
+      const tailwindClosingTag = "</scr" + "ipt>";
+
+      const generatedHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+  <title>Hero Block</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4">${tailwindClosingTag}
+
+  <style type="text/tailwindcss">
+${getExportStyles()}
+  </style>
+</head>
+<body>
+  <header class="${classNames}">
+    <div class="hero-content">
+      <h1>${headingText}</h1>
+${subheadingHtml}    </div>
+  </header>
+</body>
+</html>`;
+
+      return generatedHtml;
+    }
+
+    // Keep the manual-copy textarea current while visible.
+    function updateFallbackHtml() {
+      if (!fallbackContainer.hidden) {
+        fallbackTextarea.value = generateHtml();
+      }
+    }
+
+    // Show the complete HTML when Clipboard API is unavailable.
+    function showManualCopy() {
+      fallbackTextarea.value = generateHtml();
+      fallbackContainer.hidden = false;
+
+      copyStatus.textContent =
+        "Automatic copying is unavailable. Use the HTML below.";
+
+      fallbackTextarea.focus();
+      fallbackTextarea.select();
+    }
+
+    // 7. Copy the exported document.
+    async function copyHtml() {
+      const generatedHtml = generateHtml();
+
+      if (!navigator.clipboard ||
+          !navigator.clipboard.writeText) {
+        showManualCopy();
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(generatedHtml);
+
+        copyStatus.textContent =
+          "HTML copied—paste it into VS Code.";
+
+        fallbackContainer.hidden = true;
+      } catch (error) {
+        showManualCopy();
+      }
+    }
+
+    // 8. Connect controls to their functions.
+    darkCheckbox.addEventListener("change", updateHero);
+    centreCheckbox.addEventListener("change", updateHero);
+    heightCheckbox.addEventListener("change", updateHero);
+    subheadingCheckbox.addEventListener("change", updateHero);
+
+    heroHeading.addEventListener("paste", handlePlainTextPaste);
+    heroSubheading.addEventListener("paste", handlePlainTextPaste);
+
+    heroHeading.addEventListener("keydown", handleHeadingKeydown);
+    heroSubheading.addEventListener("keydown", handleHeadingKeydown);
+
+    heroHeading.addEventListener("input", handleHeadingInput);
+    heroSubheading.addEventListener("input", handleHeadingInput);
+
+    copyButton.addEventListener("click", copyHtml);
+
+    // 9. Initialize the preview from checkbox defaults.
+    updateHero();
+  </script>
+
+</body>
+</html>
