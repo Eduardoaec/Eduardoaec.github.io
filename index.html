@@ -6,8 +6,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Antonio Eugenio 80871 | Portfolio Website</title>
-	<meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
-    
+	<meta name="description" content="Antonio Eugenio's personal portfolio showcasing front-end development, responsive websites and web design projects.">
+    <!-- Google Analytics -->
+<script>
+function startAnalytics() {
+    if (window.analyticsStarted) return;
+    window.analyticsStarted = true;
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    gtag('js', new Date());
+    gtag('config', 'G-BYKMNNRC1W');
+
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-BYKMNNRC1W';
+    document.head.appendChild(script);
+}
+</script>
+<!-- Begin Inspectlet Tracking Code -->
+<script type="text/javascript">
+function startInspectlet() {
+    window.__insp = window.__insp || [];
+    window.__insp.push(['wid', 2074930479]);
+
+    if (window.__inspld) return;
+    window.__inspld = 1;
+
+    var insp = document.createElement('script');
+    insp.type = 'text/javascript';
+    insp.async = true;
+    insp.id = 'inspsync';
+    insp.src = 'https://cdn.inspectlet.com/inspectlet.js?wid=2074930479';
+
+    document.head.appendChild(insp);
+}
+</script>
+<!-- End Inspectlet Tracking Code -->
     <!-- Link to Tailwind CSS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
@@ -645,6 +681,59 @@
 
 <script src="assets/js/menus.js"></script>
 
+<!-- Cookie Privacy Message -->
+<div id="cookie-banner" hidden
+     style="position:fixed; bottom:0; left:0; width:100%;
+     background:#0f172a; color:white; padding:20px;
+     text-align:center; z-index:9999;">
+
+    <p>
+        This website uses Google Analytics and Inspectlet
+        to understand visitor behaviour.
+        <a href="privacy.html" style="color:#7dd3fc;">
+            Privacy Policy
+        </a>
+    </p>
+
+    <button onclick="acceptCookies()"
+        style="background:#7dd3fc; color:#0f172a;
+        padding:10px 20px; margin:10px; border-radius:8px;">
+        Accept Cookies
+    </button>
+
+    <button onclick="rejectCookies()"
+        style="background:white; color:#0f172a;
+        padding:10px 20px; margin:10px; border-radius:8px;">
+        Reject Cookies
+    </button>
+</div>
+
+<script>
+function enableTracking() {
+    startAnalytics();
+    startInspectlet();
+}
+
+function acceptCookies() {
+    localStorage.setItem('cookieConsent', 'accepted');
+    enableTracking();
+    document.getElementById('cookie-banner').hidden = true;
+}
+
+function rejectCookies() {
+    localStorage.setItem('cookieConsent', 'rejected');
+    document.getElementById('cookie-banner').hidden = true;
+}
+
+var consent = localStorage.getItem('cookieConsent');
+
+if (consent === 'accepted') {
+    enableTracking();
+} else if (consent !== 'rejected') {
+    document.getElementById('cookie-banner').hidden = false;
+}
+</script>
+<!-- End Cookie Privacy Message -->
+
 </body>
 </html>
-
