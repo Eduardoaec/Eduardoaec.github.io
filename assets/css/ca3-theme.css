@@ -1,0 +1,91 @@
+/* Eduardo Antonio Eugenio Crispin - Student ID: 80871 */
+/* CA3: Personal colours and Google Fonts */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+
+    --font-sans: 'Poppins', sans-serif;
+
+    --color-slate-900: #1d102f;
+    --color-slate-800: #39234d;
+    --color-slate-300: #e5d7ee;
+    --color-slate-200: #f2e7fb;
+    --color-slate-50: #fff8f4;
+
+    --color-sky-950: #29143f;
+    --color-sky-900: #1d102f;
+    --color-sky-100: #ffe2eb;
+    --color-sky-200: #ff9fbb;
+    --color-sky-300: #ff6291;
+    --color-sky-400: #ff9fbb;
+    --color-sky-500: #ffbf5b;
+    --color-blue-400: #ff6291;
+
+    --color-amber-200: #ffbf5b;
+    --color-amber-100: #ffdfa3;
+}
+
+/* Global typography and background */
+
+html,
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #1d102f;
+    color: #f2e7fb;
+}
+
+/* Heading typography */
+
+h1,
+.hero h1,
+.three-col-intro h2,
+.form-split h2,
+main h2,
+.site-footer-name {
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Body typography */
+
+.hero h2,
+h3,
+p,
+button,
+input,
+textarea {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Gold buttons */
+
+.bg-sky-300,
+.bg-amber-200 {
+    background-color: #ffbf5b;
+    color: #1d102f;
+}
+
+.bg-sky-300:hover,
+.bg-amber-200:hover {
+    background-color: #ffdfa3;
+    color: #1d102f;
+}
+
+/* Home cookie banner */
+
+#cookie-banner {
+    background-color: #1d102f !important;
+}
+
+#cookie-banner a {
+    color: #ff6291 !important;
+}
+
+#cookie-banner button:first-of-type {
+    background-color: #ffbf5b !important;
+    color: #1d102f !important;
+}
+
+#cookie-banner button:last-of-type {
+    color: #1d102f !important;
+}
